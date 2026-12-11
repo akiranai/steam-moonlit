@@ -2,6 +2,10 @@
 
 A dark theme for the Steam desktop window on Linux: night blue, gold and ivory, Cormorant headings, Manrope text, rounded cards, and a moonlit sky behind the window (twinkling stars, slowly drifting aurora, a fixed crescent moon).
 
+![Steam's settings window with the Moonlit theme](docs/screenshot.png)
+
+Steam's settings window with the theme on.
+
 Steam has no official themes. This one is loaded by a helper called **Millennium**. It is unofficial and not affiliated with Valve.
 
 **Status:** tried on one Linux setup only (Arch-based, Steam from the distribution, Millennium from the AUR). Other setups may need changes.
