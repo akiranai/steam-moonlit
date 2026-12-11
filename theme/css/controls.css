@@ -1,0 +1,62 @@
+/* Moonlit: things every Steam window shares. Type, scrollbars, buttons, inputs, switches. */
+
+/* Steam's own typeface name now points at Manrope, so every screen picks it up. */
+@font-face { font-family: "Motiva Sans"; src: url("../fonts/Manrope-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+
+
+::selection { background: rgba(227, 184, 102, 0.32); color: var(--text); }
+.DesktopUI ::-webkit-scrollbar { width: 10px; height: 10px; }
+.DesktopUI ::-webkit-scrollbar-track { background: transparent !important; }
+.DesktopUI ::-webkit-scrollbar-thumb { background: rgba(169, 166, 255, 0.16) !important; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box !important; }
+.DesktopUI ::-webkit-scrollbar-thumb:hover { background: rgba(227, 184, 102, 0.4) !important; background-clip: padding-box !important; }
+
+
+/* ---- common controls ---- */
+.DesktopUI .DialogDropDown .DialogDropDown_CurrentDisplay { background: transparent !important; box-shadow: none !important; color: inherit !important; }
+.DesktopUI .DialogDropDown_Arrow svg, .DesktopUI .DialogDropDown_Arrow svg * { fill: var(--accent) !important; }
+.DesktopUI .DialogDropDown, .DesktopUI .DialogDropDown_CurrentDisplay {
+  background: var(--panel) !important; color: var(--text-soft) !important; border-radius: 8px !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+}
+.DesktopUI .DialogDropDown:hover { box-shadow: inset 0 0 0 1px var(--edge-hover) !important; }
+.DesktopUI .DialogInput, .DesktopUI input.DialogTextInputBase {
+  background: var(--panel) !important; color: var(--text) !important; border-radius: 8px !important;
+  border: 1px solid var(--line) !important; box-shadow: none !important;
+}
+.DesktopUI .DialogInput:focus, .DesktopUI input.DialogTextInputBase:focus { border-color: var(--accent) !important; }
+
+/* ---- buttons: outlined gold; the main one filled ---- */
+.DesktopUI .DialogButton {
+  background: transparent !important; color: var(--accent) !important; border: 1px solid var(--accent) !important;
+  border-radius: 8px !important; font-family: var(--font-sans) !important; font-weight: 600; text-transform: none !important;
+  letter-spacing: 0 !important; box-shadow: none !important; transition: background-color .2s, color .2s;
+}
+.DesktopUI .DialogButton:hover:not(:disabled) { background: rgba(227, 184, 102, 0.14) !important; color: var(--accent-text) !important; }
+.DesktopUI .DialogButton.Primary { background: var(--accent) !important; color: var(--on-accent) !important; }
+.DesktopUI .DialogButton.Primary:hover:not(:disabled) { background: var(--accent-text) !important; color: var(--on-accent) !important; }
+.DesktopUI .DialogButton:disabled, .DesktopUI .DialogButton.Disabled { opacity: .45; }
+.DesktopUI .DialogButton:focus-visible { outline: 2px solid rgba(227, 184, 102, 0.7); outline-offset: 2px; }
+
+/* Window buttons (minimise, maximise, close) on every window */
+.DesktopUI .title-area-highlight { background: none !important; }
+.DesktopUI .windowControlButton { color: var(--label); }
+.DesktopUI .windowControlButton:hover { color: var(--text); background: rgba(241, 234, 219, 0.06) !important; }
+.DesktopUI .closeButton.windowControlButton:hover { background: rgba(229, 154, 174, 0.2) !important; color: var(--c4-text); }
+
+/* Switches: gold when on */
+.DesktopUI .ToggleRail { background: rgba(165, 169, 198, 0.18) !important; box-shadow: inset 0 0 0 1px var(--line); border-radius: 999px !important; }
+.DesktopUI .ToggleRail::before { background: rgba(227, 184, 102, 0.3) !important; border-radius: 999px !important; }
+.DesktopUI .Toggle.On .ToggleRail { box-shadow: inset 0 0 0 1px var(--accent); }
+.DesktopUI .ToggleSwitch { background: var(--muted) !important; box-shadow: none !important; }
+.DesktopUI .Toggle.On .ToggleSwitch { background: var(--accent) !important; }
+
+/* Sliders and checkboxes take the gold */
+.DesktopUI input[type="checkbox"], .DesktopUI input[type="range"] { accent-color: var(--accent); }
+.DesktopUI .DialogCheckbox { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: 6px !important; color: var(--accent) !important; }
+.DesktopUI .DialogCheckbox.Active { border-color: var(--accent) !important; }
+
+/* Links */
+.DesktopUI a { color: var(--accent-text); }
+
+/* Steam's blue highlight text */
+.BlueHighlight { color: var(--accent-text) !important; }

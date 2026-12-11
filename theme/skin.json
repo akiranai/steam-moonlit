@@ -1,0 +1,48 @@
+{
+  "name": "Moonlit",
+  "description": "Night blue, gold and ivory, with a still moonlit sky.",
+  "author": "akiranai",
+  "version": "0.3.0",
+  "github": {
+    "owner": "akiranai",
+    "repo_name": "steam-moonlit"
+  },
+  "Steam-WebKit": "css/webkit.css",
+  "Patches": [
+    {
+      "MatchRegexString": "^Steam$",
+      "TargetCss": "css/main.css",
+      "TargetJs": "js/sky.js"
+    },
+    {
+      "MatchRegexString": ".ModalDialogPopup",
+      "TargetCss": "css/dialogs.css"
+    },
+    {
+      "MatchRegexString": ".ContextMenuPopup",
+      "TargetCss": "css/menus.css"
+    },
+    {
+      "MatchRegexString": ".friendsui-container",
+      "TargetCss": "css/friends.css"
+    }
+  ],
+  "Conditions": {
+    "Still sky": {
+      "description": "Freeze the sky to one picture: no drifting aurora, no twinkling stars. The sky only ever moves while the Steam window is in front.",
+      "default": "no",
+      "tab": "Sky",
+      "values": {
+        "no": {},
+        "yes": {
+          "TargetCss": {
+            "affects": [
+              "^Steam$"
+            ],
+            "src": "css/still-sky.css"
+          }
+        }
+      }
+    }
+  }
+}

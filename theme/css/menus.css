@@ -1,0 +1,6 @@
+/* Moonlit: Steam's menus (the Steam/View/Friends menus, right-click menus, drop-down lists). */
+@import url("./tokens.css");
+@import url("./controls.css");
+
+body.ContextMenuPopupBody { background: var(--panel) !important; font-family: var(--font-sans); }
+@import url("./menu-items.css");

@@ -1,0 +1,46 @@
+/* Moonlit tokens: the colour and type values of this theme.
+   color-mix values are written out so they work in any Steam window. */
+@font-face { font-family: "Cormorant"; src: url("../fonts/Cormorant-wght.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../fonts/Manrope-wght.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+:root {
+  --bg: #0B0E20;
+  --bg-glow: #8476E6;
+  --bg-glow-2: #E59AAE;
+  --panel: #171B38;
+  --card: rgba(23, 27, 56, 0.66);
+  --card-edge: rgba(169, 166, 255, 0.10);
+  --card-sheen: rgba(255, 255, 255, 0.04);
+  --tile: rgba(255, 255, 255, 0.035);
+  --track: rgba(255, 255, 255, 0.07);
+  --divider: rgba(169, 166, 255, 0.08);
+  --nav-bg: rgba(11, 14, 32, 0.55);
+  --line: rgba(169, 166, 255, 0.14);
+  --text: #F1EADB;
+  --muted: #A5A9C6;
+  --label: #8E93B5;
+  --nav-text: #B9BCD6;
+  --text-soft: #CFD1E6;
+  --accent: #E3B866;
+  --accent-text: #F4DBA6;
+  --on-accent: #1A1530;
+  --c1: #E3B866; --c1-text: #E9C47D;
+  --c2: #A9A6FF; --c2-text: #BDBAFF;
+  --c3: #6FD6B0; --c3-text: #8FE3C4;
+  --c4: #E59AAE; --c4-text: #F2AAB7;
+  --c5: #8fd0ff;
+  --c6: #6abfbf;
+  --hot: #E8909F;
+  --danger: #E59AAE;
+  --warn: #f2a65a;
+  --alarm: #f2646a;
+  --edge-hover: rgba(227, 184, 102, 0.32);
+  --font-serif: "Cormorant", "Cormorant Garamond", "DM Serif Display", Georgia, serif;
+  --font-sans: "Manrope", "DM Sans", system-ui, sans-serif;
+  --serif-weight: 600;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+/* The sky (theme/js/sky.js draws it; these place its layers behind everything). */
+#moonlit-sky, .sky-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.sky-aurora { bottom: auto; height: 52vh; }
+.sky-shoot { position: fixed; left: 0; top: 0; z-index: 0; pointer-events: none; display: block; }
+.sky-shoot[hidden] { display: none; }

@@ -1,0 +1,70 @@
+/* Moonlit: a game's page in the library. The banner and all artwork stay as they are. */
+
+/* The grey sheet behind the page: clear, so the sky shows */
+.DesktopUI .AppDetailsMain .Body.ScrollContainer,
+.DesktopUI .AppDetailsOverviewPanel > .Container,
+.DesktopUI .AppDetailsOverviewPanel .BackdropGlass,
+.DesktopUI .AppDetailsOverviewPanel .Backdrop { background: transparent !important; }
+.DesktopUI .AppDetailsOverviewPanel .Backdrop { display: none; }
+.DesktopUI .AppDetailsMain .Header.Container { border-radius: 18px; overflow: hidden; margin: 12px 12px 0; }
+
+/* ---- the play bar ---- */
+.DesktopUI .PlayBar.Glassy { background: var(--nav-bg) !important; box-shadow: none !important; border-bottom: 1px solid var(--divider); }
+.DesktopUI .StickyHeaderShadow { display: none; }
+.DesktopUI .PlayButtonContainer { border-radius: 999px !important; overflow: hidden; background: transparent !important; }
+.DesktopUI .PlayButtonContainer .ButtonChild {
+  background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 700 !important;
+  text-transform: none; letter-spacing: 0; transition: filter .2s;
+}
+.DesktopUI .PlayButtonContainer .ButtonChild:hover { filter: brightness(1.08); }
+.DesktopUI .PlayButtonContainer .ButtonChild svg { color: var(--on-accent) !important; fill: var(--on-accent) !important; }
+.DesktopUI .PlayButtonContainer .StreamingSelector { border-left: 1px solid rgba(26, 21, 48, 0.25) !important; }
+/* Install, update and cancel stay outlined: only Play is the filled gold button */
+.DesktopUI .PlayButtonContainer:not(.Green) .ButtonChild { background: var(--panel) !important; color: var(--accent) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+.DesktopUI .PlayButtonContainer:not(.Green) .ButtonChild svg { color: var(--accent) !important; fill: var(--accent) !important; }
+.DesktopUI .PlayBarLabel { color: var(--label) !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .13em !important; }
+.DesktopUI .PlayBarDetailLabel { color: var(--text) !important; font-weight: 600; font-variant-numeric: tabular-nums; }
+.DesktopUI .PlayBar .MenuButton { background: var(--tile) !important; border-radius: 12px !important; color: var(--nav-text) !important; box-shadow: inset 0 0 0 1px var(--line); }
+.DesktopUI .PlayBar .MenuButton:hover { color: var(--accent-text) !important; box-shadow: inset 0 0 0 1px var(--edge-hover); }
+
+/* ---- sections become floating cards ---- */
+.DesktopUI .AppDetailsSectionContainer,
+.DesktopUI .FramerateReportingBanner,
+.DesktopUI .AppDetailsOverviewPanel .Container.InPage > .Container {
+  background: var(--card) !important; border: 1px solid var(--card-edge) !important; border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 var(--card-sheen) !important; overflow: hidden;
+  transition: border-color .3s;
+}
+.DesktopUI .AppDetailsSectionContainer:hover { border-color: var(--edge-hover) !important; }
+.DesktopUI .AppDetailsSection .SectionHeader {
+  background: none !important; font-family: var(--font-serif) !important; font-weight: 600 !important; font-size: 20px !important;
+  color: var(--accent-text) !important; text-transform: none !important; letter-spacing: .01em !important; border: 0 !important;
+}
+.DesktopUI .AppDetailsSection .SectionHeader .LabelText { text-transform: none !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; }
+.DesktopUI .AppDetailsSection .SubsectionHeader { color: var(--text-soft) !important; }
+.DesktopUI .FramerateReportingBanner .Title { font-family: var(--font-serif); font-weight: 600; font-size: 20px; color: var(--accent-text); }
+
+/* Links row (Store page, Community hub...) */
+.DesktopUI .LinksSection .Link { color: var(--nav-text) !important; }
+.DesktopUI .LinksSection .Anchor:hover .Link { color: var(--accent-text) !important; }
+
+/* Achievements */
+.DesktopUI .AppDetailsSection .Highlight.HighlightDiv { background: var(--tile) !important; border-radius: 12px; margin: 8px; }
+.DesktopUI .AppDetailsSection .ProgressBar > div { background: var(--track) !important; border-radius: 4px !important; }
+.DesktopUI .AppDetailsSection .ProgressBar .Unlocked { background: linear-gradient(90deg, #7d6a4a, var(--accent)) !important; border-radius: 4px !important; }
+.DesktopUI .RareAchievementIconGlow { animation: none !important; }
+
+/* Activity */
+.DesktopUI .AppDetailsSection .EventBody,
+.DesktopUI .AppDetailsSection .PartnerEventFeatured,
+.DesktopUI .AppDetailsSection .TopSectionInner { background: var(--tile) !important; border-radius: 12px !important; }
+.DesktopUI .AppDetailsSection .PartnerEventFeaturedHeader { background: rgba(227, 184, 102, 0.14) !important; color: var(--accent-text) !important; }
+.DesktopUI .AppDetailsSection .CommunityItem { background: var(--card) !important; border: 1px solid var(--card-edge); border-radius: 14px !important; overflow: hidden; }
+.DesktopUI .AppDetailsSection .AuthorSection,
+.DesktopUI .AppDetailsSection .BottomSection { background: transparent !important; }
+.DesktopUI .AppDetailsSection textarea.PostTextEntryArea { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: 8px !important; color: var(--text) !important; }
+.DesktopUI .AppDetailsSection .Thumbnail { border-radius: 10px; overflow: hidden; }
+.DesktopUI .PlayButtonContainer.Green .ButtonText { color: var(--on-accent) !important; }
+/* Small achievement bar in the play bar */
+.DesktopUI .PlayBar .GameStat [class*="Progress"] > div, .DesktopUI .PlayBar .GameStat [class*="Bar"] > div { background-color: var(--accent) !important; }
+.DesktopUI .PlayBar .GameStat svg { color: var(--label); }

@@ -1,0 +1,39 @@
+/* Moonlit: the look of menu panels and their rows. Used by the menu windows (menus.css) and by
+   menus that open inside the main window, such as right-click menus and drop-down lists (main.css). */
+.DesktopUI .contextMenu, .DesktopUI .contextMenuContents, .DesktopUI .MenuPopup, .DesktopUI .DialogMenuPosition {
+  background: var(--panel) !important; color: var(--text-soft) !important; box-shadow: inset 0 0 0 1px var(--line) !important;
+}
+.DesktopUI .contextMenuContents { padding: 4px !important; }
+.DesktopUI .contextMenuItem, .DesktopUI .MenuItem, .DesktopUI .DropDownMenuItem {
+  color: var(--text-soft) !important; border-radius: 8px !important; font-family: var(--font-sans) !important;
+  background: transparent !important; transition: background-color .15s, color .15s;
+}
+.DesktopUI .contextMenuItem:hover, .DesktopUI .contextMenuItem.Focused, .DesktopUI .contextMenuItem.gpfocus,
+.DesktopUI .MenuItem:hover, .DesktopUI .DropDownMenuItem:hover {
+  background: rgba(227, 184, 102, 0.13) !important; color: var(--accent) !important;
+}
+.DesktopUI .contextMenuItem.Selected, .DesktopUI .contextMenuItem.active { color: var(--accent-text) !important; }
+.DesktopUI .contextMenuItem.Disabled, .DesktopUI .contextMenuItem.disabled { color: var(--label) !important; opacity: .6; }
+.DesktopUI .ContextMenuSeparator, .DesktopUI .contextMenuSeparator, .DesktopUI .contextMenuContents [class*="Separator"] { background: var(--divider) !important; }
+.DesktopUI .contextMenuItem svg { color: inherit; }
+
+/* Rounded panels */
+.DesktopUI .contextMenu, .DesktopUI .DialogMenuPosition { border-radius: 12px !important; overflow: hidden; }
+.DesktopUI .contextMenuContents { border-radius: 12px !important; }
+/* "Play" at the top of a game's right-click menu: gold text, not a green block */
+.DesktopUI .contextMenuItem.ContextMenuAction, .DesktopUI .contextMenuItem.Play { color: var(--accent-text) !important; font-weight: 600; }
+.DesktopUI .contextMenuItem.ContextMenuAction svg { fill: var(--accent) !important; }
+
+/* Drop-down lists */
+body.DesktopUI .DialogMenuPosition .DialogDropDownMenu.DialogDropDownMenu {
+  background: var(--panel) !important; color: var(--text-soft) !important; padding: 4px !important;
+  border-radius: 12px !important; box-shadow: inset 0 0 0 1px var(--line) !important;
+}
+.DesktopUI .DialogDropDownMenu_Item {
+  background: transparent !important; color: var(--text-soft) !important; border-radius: 8px !important;
+  font-family: var(--font-sans) !important; transition: background-color .15s, color .15s;
+}
+.DesktopUI .DialogDropDownMenu_Item:hover, .DesktopUI .DialogDropDownMenu_Item.gpfocus, .DesktopUI .DialogDropDownMenu_Item:focus {
+  background: rgba(227, 184, 102, 0.13) !important; color: var(--accent) !important;
+}
+.DesktopUI .DialogDropDownMenu_Item[class*="Selected"], .DesktopUI .DialogDropDownMenu_Item.Selected { color: var(--accent-text) !important; }

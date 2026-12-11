@@ -1,0 +1,48 @@
+/* Moonlit: Steam's separate windows (Settings, properties, confirmations). Solid panel, no sky. */
+@import url("./tokens.css");
+@import url("./controls.css");
+@import url("./menu-items.css");
+
+html.ModalDialogPopup, body.ModalDialogBody { background: var(--bg) !important; color: var(--text); font-family: var(--font-sans); }
+.DesktopUI .ModalPosition_Content, .DesktopUI .ModalDialogBody .DialogContent { background: transparent !important; }
+.DesktopUI .DialogContent._DialogLayout { background: var(--panel) !important; }
+.DesktopUI .DialogHeader, .DesktopUI .DialogBodyText + .DialogHeader, .DesktopUI .DialogTitle {
+  font-family: var(--font-serif) !important; font-weight: 600 !important; color: var(--accent-text) !important;
+  text-transform: none !important; letter-spacing: .01em !important;
+}
+.DesktopUI .DialogHeader { font-size: 28px !important; }
+.DesktopUI .DialogBody, .DesktopUI .DialogBodyText { color: var(--text-soft) !important; }
+.DesktopUI .DialogLabel, .DesktopUI .DialogInputLabelGroup { color: var(--label) !important; }
+
+/* ---- Settings ---- */
+.DesktopUI .PagedSettingsDialog_PageListColumn { background: var(--bg) !important; border-right: 1px solid var(--divider); }
+.DesktopUI .PagedSettingsDialog_Title {
+  font-family: var(--font-serif) !important; font-weight: 600 !important; font-size: 24px !important; color: var(--text) !important;
+  text-transform: none !important; letter-spacing: .02em !important;
+}
+.DesktopUI .PagedSettingsDialog_PageListItem {
+  border-radius: 12px !important; margin: 1px 8px !important; color: var(--nav-text) !important; background: transparent !important;
+  transition: background-color .2s, color .2s;
+}
+.DesktopUI .PagedSettingsDialog_PageListItem:hover { background: rgba(241, 234, 219, 0.05) !important; color: var(--text) !important; }
+.DesktopUI .PagedSettingsDialog_PageListItem.Active {
+  background: linear-gradient(90deg, rgba(227, 184, 102, 0.18), rgba(227, 184, 102, 0.04)) !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 184, 102, 0.22); color: var(--accent-text) !important; font-weight: 600;
+}
+.DesktopUI .PagedSettingsDialog_PageListItem .PageListItem_Icon { color: inherit !important; }
+.DesktopUI .PagedSettingsDialog_PageList [class*="Separator"] { background: var(--divider) !important; }
+.DesktopUI .PagedSettingDialog_ContentColumn { background: var(--panel) !important; }
+.DesktopUI .PagedSettingsDialog_PageContent { background: transparent !important; }
+
+/* Each setting row is a tile */
+.DesktopUI .DialogBody .Field.Background, .DesktopUI .DialogBody .Field.Panel {
+  background: var(--tile) !important; border-radius: 12px !important; box-shadow: none !important;
+}
+.DesktopUI .DialogBody .Field::after, .DesktopUI .DialogBody .Field::before { background: var(--divider) !important; }
+.DesktopUI .FieldLabel { color: var(--text) !important; }
+.DesktopUI .FieldDescription, .DesktopUI .FieldLabelValue { color: var(--muted) !important; }
+.DesktopUI .FatButton.DialogButton { background: var(--tile) !important; border: 1px solid var(--card-edge) !important; color: var(--text) !important; border-radius: 14px !important; }
+.DesktopUI .FatButton.DialogButton:hover:not(:disabled) { border-color: var(--edge-hover) !important; background: rgba(227, 184, 102, 0.06) !important; color: var(--text) !important; }
+.DesktopUI .FatButton .Details { color: var(--muted) !important; }
+.DesktopUI .playerName, .DesktopUI .online .playerName { color: var(--accent-text) !important; }
+.DesktopUI .online .richPresenceLabel, .DesktopUI .online .gameName { color: var(--c3-text) !important; }

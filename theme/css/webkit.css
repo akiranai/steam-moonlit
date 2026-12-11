@@ -1,0 +1,136 @@
+/* Moonlit: the store and community pages shown inside Steam.
+   These are Valve's web pages, so this is a light touch: night-blue ground, the two typefaces,
+   gold for actions. Layout and all artwork stay as Valve made them. */
+@import url("./tokens.css");
+
+@font-face { font-family: "Motiva Sans"; src: url("../fonts/Manrope-wght.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+
+html.client, html.client body {
+  background-color: var(--bg) !important; color: var(--text-soft);
+}
+/* A still sky for web pages: gradient, one glow, a handful of stars. Nothing moves. */
+html.client body {
+  background-image:
+    radial-gradient(circle at 12% 140px, rgba(241, 234, 219, 0.7) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 31% 60px, rgba(241, 234, 219, 0.5) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 47% 210px, rgba(169, 166, 255, 0.8) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 64% 90px, rgba(241, 234, 219, 0.55) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 78% 260px, rgba(227, 184, 102, 0.7) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 92% 170px, rgba(241, 234, 219, 0.6) 0 0.7px, transparent 1.4px),
+    radial-gradient(ellipse 60% 420px at 85% 0, rgba(132, 118, 230, 0.22), transparent 70%),
+    linear-gradient(180deg, #0B0E20 0, #10122f 1400px) !important;
+  background-repeat: no-repeat !important; background-attachment: scroll !important;
+}
+html.client ::selection { background: rgba(227, 184, 102, 0.32); }
+html.client ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.client ::-webkit-scrollbar-track { background: transparent; }
+html.client ::-webkit-scrollbar-thumb { background: rgba(169, 166, 255, 0.18); border-radius: 999px; }
+html.client ::-webkit-scrollbar-thumb:hover { background: rgba(227, 184, 102, 0.4); }
+
+/* Page grounds Valve paints over the body */
+html.client .responsive_page_frame, html.client .responsive_page_content, html.client .responsive_page_template_content,
+html.client .page_background_holder, html.client .home_page_body_ctn, html.client .home_page_content,
+html.client .page_content_ctn, html.client .home_tab_bg_ctn, html.client #footer, html.client footer,
+html.client .apphub_background, html.client .profile_page, html.client .no_header.profile_page { background-color: transparent !important; }
+html.client .home_tab_bg_ctn { background-image: none !important; }
+
+/* Headings in the serif */
+html.client h2, html.client .pageheader, html.client .page_title_area .pageheader,
+html.client .apphub_AppName, html.client #appHubAppName, html.client .home_page_content h2,
+html.client .profile_header .persona_name, html.client .blockbg h2 {
+  font-family: var(--font-serif) !important; font-weight: 600 !important; color: var(--text) !important;
+  text-transform: none !important; letter-spacing: .01em !important;
+}
+html.client .apphub_AppName, html.client #appHubAppName { font-size: 34px !important; }
+html.client a { color: var(--accent-text); }
+html.client a:hover { color: var(--accent); }
+
+/* Panels */
+html.client .game_area_purchase_game, html.client .game_area_purchase_game_wrapper .game_area_purchase_game,
+html.client .block, html.client .block_content, html.client .tab_item, html.client .tab_row_item,
+html.client .search_result_row, html.client .home_content.single > .tab_content, html.client .store_nav_bg,
+html.client .recently_updated_desc, html.client .creator_capsule_ctn, html.client .deep_dive_key_tags,
+html.client .home_discount_games_ctn, html.client .store_main_capsule .info, html.client .apphub_Card,
+html.client .forum_op, html.client .commentthread_comment, html.client .profile_customization,
+html.client .game_page_autocollapse_ctn .game_area_description, html.client .review_box, html.client .glance_ctn {
+  background: var(--card) !important; background-image: none !important; border-radius: 12px;
+}
+html.client .tab_item:hover, html.client .tab_row_item:hover, html.client .search_result_row:hover,
+html.client .tab_item.focus, html.client .tab_row_item.focus { background: rgba(227, 184, 102, 0.10) !important; }
+html.client .tab_item_name, html.client .search_name .title, html.client .tab_row_item .tab_item_name { color: var(--text) !important; }
+html.client .game_purchase_action_bg, html.client .discount_block .discount_prices { background: var(--panel) !important; }
+html.client .store_nav .tab > span, html.client .store_nav .tab > a { color: var(--nav-text) !important; }
+html.client .store_nav .tab:hover > span, html.client .store_nav .tab.focus > span { color: var(--accent-text) !important; }
+
+/* Tags and small labels */
+html.client .app_tag, html.client .top_tag, html.client a.app_tag {
+  background: rgba(255, 255, 255, 0.035) !important; color: var(--muted) !important; border-radius: 999px !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+}
+html.client .app_tag:hover { color: var(--accent-text) !important; box-shadow: inset 0 0 0 1px var(--edge-hover) !important; }
+
+/* Prices: gold tag for a discount */
+html.client .discount_pct, html.client .discount_block .discount_pct { background: var(--accent) !important; color: var(--on-accent) !important; }
+html.client .discount_final_price { color: var(--accent-text) !important; }
+html.client .discount_original_price { color: var(--label) !important; }
+
+/* Buttons: Valve's green and blue become gold, filled for the main action */
+html.client .btn_green_steamui > span, html.client .btn_green_white_innerfade > span, html.client .btnv6_green_white_innerfade > span,
+html.client a.btn_green_steamui > span, html.client .btn_addtocart .btn_green_steamui > span {
+  background: var(--accent) !important; color: var(--on-accent) !important; text-shadow: none !important; border-radius: 8px !important; font-weight: 700;
+}
+html.client .btn_green_steamui, html.client .btn_green_white_innerfade, html.client .btnv6_green_white_innerfade { background: transparent !important; border-radius: 8px !important; }
+html.client .btn_blue_steamui > span, html.client .btnv6_blue_hoverfade > span, html.client .btnv6_blue_blue_innerfade > span,
+html.client .btnv6_lightblue_blue > span, html.client .btn_grey_steamui > span, html.client .btnv6_grey_black > span,
+html.client .btn_darkblue_white_innerfade > span {
+  background: transparent !important; color: var(--accent) !important; border-radius: 8px !important;
+  box-shadow: inset 0 0 0 1px var(--accent); text-shadow: none !important;
+}
+html.client .btn_blue_steamui, html.client .btnv6_blue_hoverfade, html.client .btnv6_blue_blue_innerfade,
+html.client .btnv6_lightblue_blue, html.client .btn_grey_steamui, html.client .btnv6_grey_black, html.client .btn_darkblue_white_innerfade {
+  background: transparent !important; border-radius: 8px !important;
+}
+html.client .btn_blue_steamui:hover > span, html.client .btnv6_blue_hoverfade:hover > span,
+html.client .btnv6_grey_black:hover > span, html.client .btn_grey_steamui:hover > span { background: rgba(227, 184, 102, 0.14) !important; color: var(--accent-text) !important; }
+
+/* Inputs */
+html.client input[type="text"], html.client input[type="search"], html.client textarea, html.client select,
+html.client .searchbox, html.client #store_nav_search_term {
+  background-color: var(--panel) !important; color: var(--text) !important; border-radius: 10px !important;
+  border-color: var(--line) !important; box-shadow: none !important;
+}
+
+/* ---- second pass, from real store and community pages ---- */
+html.client body, html.client body.v6, html.client .game_description_snippet, html.client .game_area_description,
+html.client input, html.client textarea, html.client select, html.client button { font-family: var(--font-sans) !important; }
+
+/* A game's store page: Valve's blue glows become clear, wide strips are not cards */
+html.client .game_page_background_ctn, html.client .game_background_lighten, html.client .game_background_glow,
+html.client .block.game_media_and_summary_ctn, html.client .related_items_ctn,
+html.client .game_page_background { background: transparent !important; background-image: none !important; }
+html.client .game_area_play_stats, html.client #review_create, html.client .review_create,
+html.client .game_area_already_owned_btn + *, html.client .queue_ctn, html.client .queue_actions_ctn {
+  background: var(--card) !important; background-image: none !important; border-radius: 12px;
+}
+html.client .game_area_already_owned { background: rgba(111, 214, 176, 0.14) !important; background-image: none !important; color: var(--c3-text) !important; border-radius: 12px; }
+html.client .game_area_already_owned .already_in_library { color: var(--c3-text) !important; }
+html.client .ds_owned_flag, html.client .ds_flag.ds_owned_flag { background: var(--c3) !important; color: var(--on-accent) !important; }
+html.client .game_review_summary.positive, html.client .game_review_summary { color: var(--c5) !important; }
+html.client .game_review_summary.mixed { color: var(--warn) !important; }
+html.client .game_review_summary.negative { color: var(--hot) !important; }
+html.client .details_block, html.client .game_description_snippet, html.client .glance_ctn .subtitle { color: var(--muted) !important; }
+html.client .highlight_strip_item.focus, html.client .highlight_selector { border-color: var(--accent) !important; }
+
+/* Community: hub cards, discussions, profiles */
+html.client .apphub_HomeHeaderContent, html.client .apphub_HeaderTop, html.client .apphub_sectionTabs,
+html.client .community_home_header, html.client .maincontent, html.client #modalContent { background: transparent !important; background-image: none !important; }
+html.client .apphub_sectionTab { background: transparent !important; color: var(--nav-text) !important; border-radius: 12px 12px 0 0; }
+html.client .apphub_sectionTab.active, html.client .apphub_sectionTab:hover { background: rgba(227, 184, 102, 0.12) !important; color: var(--accent-text) !important; }
+html.client .apphub_CardContentMain, html.client .apphub_CardContentAuthorBlock, html.client .forum_topic,
+html.client .forum_topics .forum_topic, html.client .rightbox, html.client .profile_content, html.client .profile_leftcol .profile_customization,
+html.client .workshopItem, html.client .guide_home_category_selection, html.client .forumtopic_comments {
+  background: var(--card) !important; background-image: none !important; border-radius: 12px;
+}
+html.client .forum_topic:hover { background: rgba(227, 184, 102, 0.08) !important; }
+html.client .forum_topic_name, html.client .apphub_CardContentTitle { color: var(--text) !important; }
+html.client .profile_header_bg, html.client .profile_header_bg_texture { background: var(--card) !important; background-image: none !important; }

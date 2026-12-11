@@ -1,0 +1,28 @@
+/* Moonlit: the downloads page. */
+.DesktopUI .DownloadsPage { background: transparent !important; }
+.DesktopUI .DownloadsPage .TopSection { padding: 12px 12px 0; }
+.DesktopUI .DownloadsPage .TopSection > .Section {
+  background: var(--card) !important; border: 1px solid var(--card-edge); border-radius: 18px; overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--card-sheen);
+}
+.DesktopUI .DownloadsPage .HeroAndLogo.Empty { background: linear-gradient(to right, rgba(132, 118, 230, 0.22), transparent) !important; }
+.DesktopUI .DownloadsPage .LegendText, .DesktopUI .DownloadsPage .SectionItemStatus { color: var(--label) !important; letter-spacing: .1em; }
+.DesktopUI .DownloadsPage .Figure, .DesktopUI .DownloadsPage .Stat { color: var(--text) !important; font-variant-numeric: tabular-nums; }
+.DesktopUI .DownloadsPage .LegendBox.Network { background: var(--accent) !important; color: var(--accent) !important; }
+.DesktopUI .DownloadsPage .LegendBox.Network svg, .DesktopUI .DownloadsPage .LegendRow svg { color: var(--accent) !important; fill: var(--accent) !important; }
+.DesktopUI .DownloadsPage .LegendBox.Disk { background: var(--c3) !important; }
+.DesktopUI .DownloadsPage .SectionTitle, .DesktopUI .DownloadsPage .TitleAndCount {
+  font-family: var(--font-serif) !important; font-weight: 600 !important; font-size: 22px !important; color: var(--accent-text) !important; letter-spacing: .01em;
+}
+.DesktopUI .DownloadsPage .SectionTitle .Rule { background: var(--divider) !important; }
+.DesktopUI .DownloadsPage .AutoUpdate, .DesktopUI .DownloadsPage .EmptyQueue .Text { color: var(--muted) !important; }
+.DesktopUI .DownloadsPage .SectionItem { border-radius: 14px; transition: background-color .2s; }
+.DesktopUI .DownloadsPage .SectionItemWrapper:hover .SectionItem { background: var(--tile) !important; }
+.DesktopUI .DownloadsPage .DownloadItemName .Name { color: var(--text) !important; }
+.DesktopUI .DownloadsPage .DetailsAndType { color: var(--muted) !important; }
+.DesktopUI .DownloadsPage .DetailsAndType a, .DesktopUI .DownloadsPage .DetailsAndType [class*="PatchNotes"],
+.DesktopUI .DownloadsPage .DetailsAndType .Focusable { color: var(--accent-text) !important; }
+.DesktopUI .DownloadsPage .DetailsAndType svg { color: var(--accent) !important; fill: var(--accent) !important; }
+/* Progress while something downloads */
+.DesktopUI .DownloadsPage [class*="ProgressBar"] { background: var(--track) !important; border-radius: 4px !important; }
+.DesktopUI .DownloadsPage [class*="ProgressBar"] > div { background: linear-gradient(90deg, #7d6a4a, var(--accent)) !important; border-radius: 4px !important; }

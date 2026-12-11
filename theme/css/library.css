@@ -1,0 +1,99 @@
+/* Moonlit: the library (game list on the left, home shelves on the right). */
+
+/* Flat grey sheets become clear so the sky shows; cards are drawn on top. */
+.DesktopUI .Library .LibraryHome,
+.DesktopUI .Library .AppDetailsTransitionGroup,
+.DesktopUI .Library .AppDetailsTransitionGroup > .Container,
+.DesktopUI .Library .UpdatesContainer { background: transparent !important; }
+
+/* ---- the game list: a floating card ---- */
+.DesktopUI .LeftListSizableContainer { padding: 12px 0 12px 12px; box-sizing: border-box; }
+.DesktopUI .LeftListSizableContainer > .Container {
+  background: var(--card) !important; border: 1px solid var(--card-edge); border-radius: 18px;
+  box-shadow: inset 0 1px 0 var(--card-sheen); overflow: hidden;
+}
+.DesktopUI .LibraryWindowDivider { background: transparent !important; }
+.DesktopUI .GameListHomeAndSearch { background: transparent !important; padding-top: 6px; }
+.DesktopUI .GameListHomeAndSearch .Bar, .DesktopUI .GameListHomeAndSearch .CollectionButton {
+  background: transparent !important; border-radius: 12px !important; color: var(--nav-text) !important;
+}
+.DesktopUI .GameListHomeAndSearch .Bar:hover { background: rgba(241, 234, 219, 0.05) !important; color: var(--text) !important; }
+.DesktopUI .GameListHomeAndSearch .Bar.Selected {
+  background: linear-gradient(90deg, rgba(227, 184, 102, 0.18), rgba(227, 184, 102, 0.04)) !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 184, 102, 0.22); color: var(--accent-text) !important; font-weight: 600;
+}
+.DesktopUI .GameListHomeAndSearch .Bar .Icon svg { opacity: .12; }
+.DesktopUI .CollectionIconBox { background: currentColor !important; }
+
+/* "Games, software..." chooser and the search box */
+.DesktopUI .LeftListSizableContainer .MenuHeader,
+.DesktopUI .LeftListSizableContainer .SearchBar + * + .Container,
+.DesktopUI .LeftListSizableContainer .AppFilterSearch {
+  background: var(--panel) !important; border-radius: 10px !important; box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-soft) !important;
+}
+.DesktopUI .LeftListSizableContainer .AdvancedSearchPane { background: transparent !important; }
+.DesktopUI .LeftListSizableContainer .CheckboxWithImage { color: var(--label); }
+.DesktopUI .LeftListSizableContainer .CheckboxWithImage.Active { color: var(--accent); }
+
+/* Section headings in the list ("Recent", "October") */
+.DesktopUI .LeftListSizableContainer .CollapseIconParent { background: none !important; }
+.DesktopUI .LeftListSizableContainer .SectionName,
+.DesktopUI .LeftListSizableContainer .SectionHeaderContent {
+  font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.13em !important; color: var(--label) !important;
+}
+.DesktopUI .LeftListSizableContainer .SectionCount { color: var(--label) !important; opacity: .7; }
+.DesktopUI .LeftListSizableContainer .SectionRule { background: var(--divider) !important; }
+
+/* Game rows */
+.DesktopUI .GameListEntryContainer { border-radius: 8px; color: var(--nav-text); }
+.DesktopUI .GameListEntryName { color: inherit; }
+.DesktopUI .GameListEntryContainer.Uninstalled { color: var(--label); }
+
+/* ---- the home page ---- */
+.DesktopUI .LibraryHome .Rule { background: var(--divider) !important; }
+
+/* Play and Install: gold and outlined, not green and blue */
+.DesktopUI .LibraryItemActionButton.Play { background: var(--accent) !important; }
+.DesktopUI .LibraryItemActionButton.Play svg { color: var(--on-accent); fill: var(--on-accent); }
+.DesktopUI .LibraryItemActionButton.Download { background: var(--panel) !important; box-shadow: inset 0 0 0 1px var(--accent); }
+.DesktopUI .LibraryItemActionButton.Download svg { color: var(--accent); fill: var(--accent); }
+.DesktopUI .RecentGameFooter { background: var(--panel) !important; }
+
+/* second pass, from the real window */
+.DesktopUI .Library .AppDetailsMain > .Container { background: transparent !important; }
+
+/* The search box: one box, not two */
+.DesktopUI .LeftListSizableContainer .Container:has(> input.DialogInput),
+.DesktopUI .LeftListSizableContainer .Container:has(> * > input.DialogInput) { background: transparent !important; }
+.DesktopUI .LeftListSizableContainer input.DialogInput { border-radius: 10px !important; }
+
+/* Rows: soft hover, gold when chosen */
+.DesktopUI .ReactVirtualized__List .Container.Focusable:hover > .GameListEntryContainer { background: rgba(241, 234, 219, 0.05) !important; color: var(--text); }
+.DesktopUI .ReactVirtualized__List .Container.Selected > .GameListEntryContainer {
+  background: linear-gradient(90deg, rgba(227, 184, 102, 0.18), rgba(227, 184, 102, 0.04)) !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 184, 102, 0.22); color: var(--accent-text) !important; font-weight: 600;
+}
+.DesktopUI .ReactVirtualized__List .Container.Uninstalled > .GameListEntryContainer { color: var(--label); }
+.DesktopUI .ReactVirtualized__List .Container.Updating > .GameListEntryContainer,
+.DesktopUI .ReactVirtualized__List .Container.Updating > .GameListEntryContainer * { color: var(--c5) ; }
+
+/* Shelf headings in the serif */
+.DesktopUI .Library .HeaderPageControls .Name,
+.DesktopUI .LibraryHome .ShowcaseHeader .CollectionDropDown,
+.DesktopUI .LibraryHome .ShowcaseHeader .CollectionDropDown .DialogDropDown_CurrentDisplay {
+  font-family: var(--font-serif) !important; font-weight: 600 !important; font-size: 22px !important; color: var(--accent-text) !important; letter-spacing: .01em;
+}
+.DesktopUI .LibraryHome .ShowcaseHeader .CollectionDropDown .DialogDropDown,
+.DesktopUI .LibraryHome .ShowcaseHeader .CollectionDropDown .DialogDropDown_CurrentDisplay { background: transparent !important; box-shadow: none !important; }
+.DesktopUI .LibraryHome .SortingDropDownLabel { color: var(--label) !important; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
+.DesktopUI .LibraryHome .EventTime, .DesktopUI .LibraryHome .EmptyDate { color: var(--label) !important; }
+.DesktopUI .LibraryHome .PartnerEventRowCapsule_TextTitle { color: var(--text-soft) !important; }
+.DesktopUI .LibraryHome .PartnerEventRowCapsule_MainImageContainer,
+.DesktopUI .LibraryHome .PartnerEventRowCapsule_Container { border-radius: 12px; overflow: hidden; }
+.DesktopUI .LibraryHome .GameIconAndName { background: var(--tile) !important; border-radius: 999px; color: var(--muted) !important; }
+.DesktopUI .LibraryHome .EventTimeSpan { background: var(--accent) !important; color: var(--on-accent) !important; }
+
+/* Covers: rounded, art untouched */
+.DesktopUI .LibraryItemBox { border-radius: 10px; overflow: hidden; }
+.DesktopUI .ReactVirtualized__List .Container.Selected { background: transparent !important; }

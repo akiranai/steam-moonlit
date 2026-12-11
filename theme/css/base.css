@@ -1,0 +1,56 @@
+/* Moonlit: the window itself. Sky behind, type, top bar, bottom bar, common controls. */
+
+html { background: var(--bg) !important; }
+body.DesktopUI { background: transparent !important; color: var(--text); font-family: var(--font-sans); }
+#moonlit-sky, .sky-layer, .sky-shoot { z-index: -1; }
+
+/* Steam paints the whole window black first: let the sky through. */
+.DesktopUI .ForceOpaqueBackground { background: transparent !important; }
+
+/* ---- top bar ---- */
+.DesktopUI .TopBar { background: var(--nav-bg) !important; border-bottom: 1px solid var(--divider); }
+.DesktopUI .URLBarReplacement { background: transparent !important; }
+.DesktopUI .RootMenuButton { color: var(--label); }
+.DesktopUI .RootMenuButton:hover { color: var(--text); }
+
+/* Store / Library / Community */
+.DesktopUI .SuperNav .MenuButton {
+  font-family: var(--font-sans) !important; font-weight: 600 !important; font-size: 13px !important;
+  letter-spacing: 0.13em !important; color: var(--nav-text) !important;
+  padding: 3px 12px !important; border-radius: 12px; border: 0 !important;
+  transition: color .2s, background-color .2s;
+}
+.DesktopUI .SuperNav .MenuButton:hover { color: var(--text) !important; background: rgba(241, 234, 219, 0.05); }
+.DesktopUI .SuperNav .SuperNavMenu.Selected .MenuButton {
+  color: var(--accent-text) !important;
+  background: linear-gradient(180deg, rgba(227, 184, 102, 0.18), rgba(227, 184, 102, 0.04)) !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 184, 102, 0.22);
+}
+.DesktopUI .SuperNav .MenuButton::after, .DesktopUI .SuperNav .MenuButton::before { display: none !important; }
+.DesktopUI .SuperNav > svg { color: var(--label); }
+
+/* The small buttons at the top right */
+.DesktopUI .TitleBarControls .Button {
+  background: var(--tile) !important; color: var(--nav-text) !important; border-radius: 8px !important;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.DesktopUI .TitleBarControls .Button:hover { color: var(--accent-text) !important; box-shadow: inset 0 0 0 1px var(--edge-hover); }
+.DesktopUI .TitleBarControls .Button.Active, .DesktopUI .TitleBarControls .Button.HasNew { color: var(--accent) !important; box-shadow: inset 0 0 0 1px rgba(227, 184, 102, 0.32); }
+.DesktopUI .TitleBarControls .Button svg { color: inherit; fill: currentColor; }
+.DesktopUI .AccountMenu { background: var(--tile) !important; border-radius: 8px !important; color: var(--nav-text) !important; box-shadow: inset 0 0 0 1px var(--line); }
+.DesktopUI .AccountMenu:hover { color: var(--text) !important; }
+.DesktopUI .AccountMenu .avatar { border-radius: 6px; }
+.DesktopUI .title-area-highlight { background: none !important; }
+.DesktopUI .windowControlButton { color: var(--label); }
+.DesktopUI .windowControlButton:hover { color: var(--text); background: rgba(241, 234, 219, 0.06) !important; }
+.DesktopUI .closeButton.windowControlButton:hover { background: rgba(229, 154, 174, 0.2) !important; color: var(--c4-text); }
+
+/* ---- bottom bar ---- */
+.DesktopUI .BottomBar { background: var(--nav-bg) !important; border-top: 1px solid var(--divider); color: var(--muted) !important; }
+.DesktopUI .BottomBar svg { color: var(--label); }
+
+
+/* The download strip in the bottom bar while something downloads */
+.DesktopUI .BottomBar [class*="DownloadStatus"] [class*="Progress"] { background: var(--track) !important; }
+.DesktopUI .BottomBarContainer .Alert { background: var(--panel) !important; color: var(--text) !important; border-top: 1px solid var(--edge-hover); }
+.DesktopUI .BottomBarContainer .AlertButton { background: transparent !important; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent) !important; }

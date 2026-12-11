@@ -1,0 +1,107 @@
+/* Moonlit: the friends list and chat windows. These use Steam's long-standing plain names. */
+@import url("./tokens.css");
+@import url("./controls.css");
+@import url("./menu-items.css");
+
+html.friendsui-container, .friendsui-container body { background: var(--bg) !important; color: var(--text); font-family: var(--font-sans) !important; }
+.friendsui-container .title-area-highlight, .friendsui-container .singleWindowFocusBar { background: none !important; }
+.friendsui-container .windowControlButton { color: var(--label); }
+.friendsui-container .windowControlButton:hover { color: var(--text); background: rgba(241, 234, 219, 0.06) !important; }
+.friendsui-container .closeButton.windowControlButton:hover { background: rgba(229, 154, 174, 0.2) !important; color: var(--c4-text); }
+
+/* ---- friends list ---- */
+.friendsui-container .friendListHeaderContainer { background: var(--panel) !important; border-bottom: 1px solid var(--divider); }
+.friendsui-container .friendlistListContainer,
+.friendsui-container .chatRoomListContainer,
+.friendsui-container .friendGroup { background: transparent !important; }
+.friendsui-container .FriendListInsetShadowTop, .friendsui-container .FriendListInsetShadowBottom { display: none !important; }
+.friendsui-container .friendTab.activeTab,
+.friendsui-container .friendsListSectionTitle {
+  background: rgba(255, 255, 255, 0.035) !important; color: var(--label) !important;
+  font-size: 11px !important; font-weight: 700 !important; letter-spacing: .13em !important; text-transform: uppercase;
+  border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider);
+}
+.friendsui-container .tabLabel { color: var(--label) !important; }
+.friendsui-container .friendListFooter { background: var(--bg) !important; border-top: 1px solid var(--divider); }
+.friendsui-container .groupName, .friendsui-container .gameGroup .groupName { color: var(--label) !important; font-weight: 700; letter-spacing: .06em; }
+.friendsui-container .groupCount { color: var(--label) !important; opacity: .7; }
+.friendsui-container .friend { border-radius: 10px; margin: 0 6px; transition: background-color .2s; }
+.friendsui-container .friend:hover, .friendsui-container .friend.hover { background: rgba(241, 234, 219, 0.05) !important; }
+.friendsui-container .friend.selected, .friendsui-container .friend.Selected { background: linear-gradient(90deg, rgba(227, 184, 102, 0.18), rgba(227, 184, 102, 0.04)) !important; }
+
+/* Who is doing what: teal in a game, gold online, grey offline */
+.friendsui-container .online .playerName, .friendsui-container .online .statusAndName { color: var(--accent-text) !important; }
+.friendsui-container .online .richPresenceLabel, .friendsui-container .online .gameName { color: var(--muted) !important; }
+.friendsui-container .ingame .playerName, .friendsui-container .ingame .statusAndName { color: var(--c3-text) !important; }
+.friendsui-container .ingame .richPresenceLabel, .friendsui-container .ingame .gameName { color: var(--c3) !important; }
+.friendsui-container .offline .playerName, .friendsui-container .offline .statusAndName { color: var(--label) !important; }
+.friendsui-container .offline .richPresenceLabel { color: var(--label) !important; opacity: .7; }
+.friendsui-container .awayOrSnooze .playerName { opacity: .75; }
+.friendsui-container .avatarHolder .avatar { border-radius: 8px; }
+.friendsui-container .avatarHolder.online .avatarStatus { background: var(--accent) !important; }
+.friendsui-container .avatarHolder.ingame .avatarStatus { background: var(--c3) !important; }
+.friendsui-container .avatarHolder.offline .avatarStatus { background: var(--label) !important; }
+.friendsui-container .friendListButton, .friendsui-container .TabSearchButton, .friendsui-container .searchIconButton { color: var(--label) !important; }
+.friendsui-container .friendListButton:hover, .friendsui-container .TabSearchButton:hover { color: var(--accent-text) !important; }
+.friendsui-container .requestsNumber { background: var(--accent) !important; color: var(--on-accent) !important; border-radius: 999px; }
+.friendsui-container .chatRoomName { color: var(--nav-text) !important; }
+.friendsui-container .ChatRoomListGroupItem:hover { background: rgba(241, 234, 219, 0.05) !important; }
+.friendsui-container .quickAccessFriends { background: var(--tile) !important; border-radius: 12px; color: var(--muted) !important; }
+.friendsui-container .socialTabSearchContainer input, .friendsui-container input[type="text"] {
+  background: var(--panel) !important; color: var(--text) !important; border: 1px solid var(--line) !important; border-radius: 10px !important;
+}
+
+/* ---- chat ---- */
+.friendsui-container .chat_main, .friendsui-container .chatDialogs, .friendsui-container .chatWindow,
+.friendsui-container .ChatRoomGroupDialog, .friendsui-container .chatBody, .friendsui-container .chatHistoryScroll,
+.friendsui-container .chatHistory, .friendsui-container .chatRoomContainer { background: transparent !important; }
+.friendsui-container .chatTitleBar, .friendsui-container .chatTabSetContainer, .friendsui-container .chatTabList,
+.friendsui-container .chatHeader, .friendsui-container .ChatRoomGroupHeader { background: var(--panel) !important; border-bottom: 1px solid var(--divider); box-shadow: none !important; }
+.friendsui-container .chatTab { background: transparent !important; border-radius: 12px 12px 0 0; color: var(--nav-text) !important; }
+.friendsui-container .chatTab.activeTab, .friendsui-container .chatTab.active { background: rgba(227, 184, 102, 0.12) !important; color: var(--accent-text) !important; box-shadow: inset 0 -2px 0 var(--accent); }
+.friendsui-container .chatEntry, .friendsui-container .chatentry_chatEntryControls { background: var(--bg) !important; border-top: 1px solid var(--divider); }
+.friendsui-container .chatentry_chatTextarea, .friendsui-container .chatEntry textarea, .friendsui-container .chatEntry form {
+  background: var(--panel) !important; color: var(--text) !important; border-radius: 12px !important;
+  border: 1px solid var(--line) !important; box-shadow: none !important;
+}
+.friendsui-container .chatEntry textarea:focus { border-color: var(--accent) !important; }
+.friendsui-container .chatSubmitButton, .friendsui-container .chatentry_chatSubmitButton {
+  background: var(--accent) !important; color: var(--on-accent) !important; border-radius: 999px !important; box-shadow: none !important;
+}
+.friendsui-container .chatSubmitButton svg { fill: var(--on-accent) !important; color: var(--on-accent) !important; }
+.friendsui-container .msg .speakerName, .friendsui-container .speaker .speakerName { color: var(--accent-text) !important; font-weight: 600; }
+.friendsui-container .speakerTimeStamp, .friendsui-container .timestamp { color: var(--label) !important; }
+.friendsui-container .msgText, .friendsui-container .msg { color: var(--text-soft) !important; }
+.friendsui-container .ChatMessageBlock:hover, .friendsui-container .msg:hover { background: rgba(241, 234, 219, 0.03) !important; }
+.friendsui-container .msgText a, .friendsui-container .bbcode_ChatMessageBody a { color: var(--accent-text) !important; }
+.friendsui-container .chatDaySeparator, .friendsui-container .TimeDivider { color: var(--label) !important; border-color: var(--divider) !important; }
+.friendsui-container .DialogButton {
+  background: transparent !important; color: var(--accent) !important; border: 1px solid var(--accent) !important; border-radius: 8px !important;
+}
+.friendsui-container ::-webkit-scrollbar { width: 10px; }
+.friendsui-container ::-webkit-scrollbar-thumb { background: rgba(169, 166, 255, 0.16) !important; border-radius: 999px; }
+.friendsui-container .quickAccessFriendsMessage { color: var(--muted) !important; }
+.friendsui-container .quickAccessFriendsMessageDismiss { background: var(--accent) !important; color: var(--on-accent) !important; border-radius: 999px; }
+
+/* chat, second pass (from the real window) */
+.friendsui-container .ChatTabs, .friendsui-container .chatTabSetContainer { background: var(--panel) !important; }
+.friendsui-container .ChatTab { background: transparent !important; border-radius: 12px !important; color: var(--nav-text) !important; }
+.friendsui-container .ChatTab.Active {
+  background: linear-gradient(180deg, rgba(227, 184, 102, 0.18), rgba(227, 184, 102, 0.04)) !important;
+  box-shadow: inset 0 0 0 1px rgba(227, 184, 102, 0.22);
+}
+.friendsui-container .chatEntryControls { background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; }
+.friendsui-container .chatEntryControls:focus-within { border-color: var(--accent) !important; }
+.friendsui-container .chatEntryControls textarea { border: 0 !important; background: transparent !important; }
+.friendsui-container .chatEntryActionsGroup, .friendsui-container .ChatMessageEntryVoice { background: transparent !important; }
+/* Only "send" is the filled gold button; the others are quiet outlined ones */
+.friendsui-container .chatSubmitButton.EmoticonPickerButton, .friendsui-container .chatSubmitButton.EmbedButton,
+.friendsui-container .VoiceToggle {
+  background: var(--tile) !important; color: var(--nav-text) !important; box-shadow: inset 0 0 0 1px var(--line) !important; border-radius: 12px !important;
+}
+.friendsui-container .chatSubmitButton.EmoticonPickerButton svg, .friendsui-container .chatSubmitButton.EmbedButton svg,
+.friendsui-container .VoiceToggle svg { fill: var(--nav-text) !important; color: var(--nav-text) !important; }
+.friendsui-container .chatSubmitButton.EmoticonPickerButton:hover, .friendsui-container .chatSubmitButton.EmbedButton:hover,
+.friendsui-container .VoiceToggle:hover { box-shadow: inset 0 0 0 1px var(--edge-hover) !important; }
+.friendsui-container .chatSubmitButton.disabled { opacity: .45; }
+.friendsui-container .FriendChatTypingNotification { background: none !important; color: var(--label) !important; }

@@ -1,0 +1,2 @@
+/* Moonlit option "Still sky": freezes the sky to one picture. */
+:root { --moonlit-sky-still: 1; }
